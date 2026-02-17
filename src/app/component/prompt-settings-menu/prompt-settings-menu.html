@@ -1,0 +1,122 @@
+<div class="settings-container">
+  <div class="buttons-container">
+    <p-button (click)="op.toggle($event)" icon="pi pi-cog"/>
+    <p-button (click)="clearChatHistory()" label="Clear History"/>
+  </div>
+  <p-popover #op>
+    <ng-template #content>
+      <div class="settings-form-container">
+        <div>
+          <label for="useSettings">Use Settings</label>
+          <input [formField]="settingsForm.useSettings"
+                 type="checkbox"
+                 id="useSettings">
+        </div>
+
+        <div>
+          <label for="system-prompt" pTooltip="is a top-level field in the request that defines:
+the assistant’s permanent behavior, role, rules, and communication style.">System Prompt</label>
+          <input [formField]="settingsForm.systemPrompt" id="system-prompt">
+        </div>
+
+        <div>
+          <label for="topP" tooltipPosition="right" pTooltip="Optional. The maximum cumulative probability of tokens to consider when sampling.
+The model uses combined Top-k and Top-p (nucleus) sampling.
+Tokens are sorted based on their assigned probabilities so that only the most likely tokens are considered. Top-k sampling directly limits the maximum number of tokens to consider, while Nucleus sampling limits the number of tokens based on the cumulative probability.
+Note: The default value varies by Model and is specified by theModel.top_p attribute returned from the getModel function. An empty topK attribute indicates that the model doesn't apply top-k sampling and doesn't allow setting topK on requests."
+          >Top-p</label>
+          <input [formField]="settingsForm.topP"
+                 step="0.05"
+                 type="number"
+                 id="topP">
+
+          @if (settingsForm.topP().invalid()) {
+            <div class="error-container">
+              @for (error of settingsForm.topP().errors(); track error.kind) {
+                <small>{{ error.message }}</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div>
+          <label tooltipPosition="right"  for="topK" pTooltip="Optional. The maximum number of tokens to consider when sampling.
+Gemini models use Top-p (nucleus) sampling or a combination of Top-k and nucleus sampling. Top-k sampling considers the set of topK most probable tokens. Models running with nucleus sampling don't allow topK setting.
+Note: The default value varies by Model and is specified by theModel.top_p attribute returned from the getModel function. An empty topK attribute indicates that the model doesn't apply top-k sampling and doesn't allow setting topK on requests."
+          >
+            Top-k
+          </label>
+          <input [formField]="settingsForm.topK"
+                 type="number"
+                 id="topK">
+
+          @if (settingsForm.topK().invalid()) {
+            <div class="error-container">
+              @for (error of settingsForm.topK().errors(); track error.kind) {
+                <small>{{ error.message }}</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div>
+          <label tooltipPosition="right"  for="presencePenalty"
+                 pTooltip="Optional. Presence penalty applied to the next token's logprobs if the token has already been seen in the response.
+This penalty is binary on/off and not dependant on the number of times the token is used (after the first). Use frequencyPenalty for a penalty that increases with each use.
+A positive penalty will discourage the use of tokens that have already been used in the response, increasing the vocabulary.
+A negative penalty will encourage the use of tokens that have already been used in the response, decreasing the vocabulary.">Presence
+            Penalty</label>
+          <input [formField]="settingsForm.presencePenalty"
+                 type="number"
+                 step="0.1"
+                 id="presencePenalty">
+
+          @if (settingsForm.presencePenalty().invalid()) {
+            <div class="error-container">
+              @for (error of settingsForm.presencePenalty().errors(); track error.kind) {
+                <small>{{ error.message }}</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div>
+          <label tooltipPosition="right" for="frequencyPenalty"
+                 pTooltip="Optional. Frequency penalty applied to the next token's logprobs, multiplied by the number of times each token has been seen in the respponse so far.
+A positive penalty will discourage the use of tokens that have already been used, proportional to the number of times the token has been used: The more a token is used, the more difficult it is for the model to use that token again increasing the vocabulary of responses.
+Caution: A negative penalty will encourage the model to reuse tokens proportional to the number of times the token has been used. Small negative values will reduce the vocabulary of a response. Larger negative values will cause the model to start repeating a common token until it hits the maxOutputTokens limit."
+          >Frequency Penalty</label>
+          <input [formField]="settingsForm.frequencyPenalty"
+                 type="number"
+                 step="0.1"
+                 id="frequencyPenalty">
+          @if (settingsForm.frequencyPenalty().invalid()) {
+            <div class="error-container">
+              @for (error of settingsForm.frequencyPenalty().errors(); track error.kind) {
+                <small>{{ error.message }}</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div>
+          <label tooltipPosition="right"  for="temperature" pTooltip="Optional. Controls the randomness of the output.
+Note: The default value varies by model, see the Model.temperature attribute of the Model returned from the getModel function.
+Values can range from [0.0, 2.0].">Temperature</label>
+          <input [formField]="settingsForm.temperature"
+                 step="0.05"
+                 type="number"
+                 id="temperature">
+          @if (settingsForm.temperature().invalid()) {
+            <div class="error-container">
+              @for (error of settingsForm.temperature().errors(); track error.kind) {
+                <small>{{ error.message }}</small>
+              }
+            </div>
+          }
+        </div>
+      </div>
+
+    </ng-template>
+  </p-popover>
+</div>

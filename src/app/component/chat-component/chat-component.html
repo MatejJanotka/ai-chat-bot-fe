@@ -1,0 +1,26 @@
+<div class="chat-container">
+  <div class="chat-window">
+    @for (item of chatMessages(); track item) {
+      <div [class]="'chat-text ' + (item.isUserSent ? 'user-massage' : '')">
+        <div><small>{{ item.timestamp | date:'dd.MM.yyyy HH:mm:ss'}}</small></div>
+        <span>{{ item.messageText }}</span>
+      </div>
+    }
+
+  </div>
+
+  <div class="chat-input-container">
+  <textarea
+    [disabled]="isFormInvalid()"
+    [placeholder]="'Ask me anything'"
+    rows="5"
+    style="width: 800px; resize: none"
+    [autoResize]="false"
+    pTextarea
+    (keydown.enter)="sendMessage($event)"
+    [(ngModel)]="promptText"
+  >
+
+  </textarea>
+  </div>
+</div>

@@ -1,0 +1,33 @@
+.chat-container {
+  overflow: hidden;
+
+  .chat-window {
+    width: 800px;
+    margin: 0 auto;
+    height: calc(100dvh - 160px);
+    overflow: auto;
+
+    .chat-text {
+      border-radius: 1rem;
+      border: 1px grey solid;
+      padding: 10px;
+      margin-bottom: 10px;
+      background-color: #303030;
+
+      &.user-massage {
+        text-align: end;
+        border-color: #34d399;
+      }
+    }
+  }
+
+  .chat-input-container {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #212121;
+    text-align: center;
+  }
+
+}
